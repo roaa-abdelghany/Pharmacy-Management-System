@@ -26,3 +26,9 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+.idea/workspace.xml
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+/target/
