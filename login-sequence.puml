@@ -1,0 +1,30 @@
+@startuml
+actor User
+participant "Login Screen" as Login
+participant "LoginController" as Controller
+participant "AuthService" as Auth
+participant "UserRepository" as Repo
+database "SQLite Database" as DB
+participant "SessionManager" as Session
+
+User -> Login: Enter username/email and password
+User -> Login: Click Login
+Login -> Controller: handleLogin()
+Controller -> Auth: login(identifier, password)
+Auth -> Repo: findByLogin(identifier)
+Repo -> DB: SELECT user by username or email
+DB --> Repo: User record
+Repo --> Auth: User
+Auth -> Auth: Check active status and password hash
+
+alt Valid active user
+    Auth -> Session: login(user)
+    Auth --> Controller: authenticated User
+    Controller --> Login: Open dashboard
+    Login --> User: Show role-based dashboard
+else Invalid credentials or inactive account
+    Auth --> Controller: Authentication error
+    Controller --> Login: Display error
+    Login --> User: Show error message
+end
+@enduml

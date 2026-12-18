@@ -6,44 +6,50 @@
 
 <StackPane xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.pharmacy.controller.LoginController"
            style="-fx-background-color: #F3F6F8;">
 
     <VBox alignment="CENTER"
-          spacing="20"
+          spacing="16"
           maxWidth="380"
-          style="-fx-background-color: white;
-                 -fx-background-radius: 18;
-                 -fx-padding: 40;">
+          style="-fx-background-color: white; -fx-background-radius: 18; -fx-padding: 40;">
 
         <Label text="PHARMACY"
-               style="-fx-font-size: 30px;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: #235B7A;"/>
+               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #235B7A;"/>
 
         <Label text="Management System"
-               style="-fx-font-size: 17px;
-                      -fx-text-fill: #64748B;"/>
+               style="-fx-font-size: 17px; -fx-text-fill: #64748B;"/>
 
         <Separator/>
 
         <Label text="Welcome Back"
-               style="-fx-font-size: 22px;
-                      -fx-font-weight: bold;"/>
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
 
-        <TextField promptText="Username or Email"
-                   prefHeight="45"/>
+        <TextField fx:id="loginField"
+                   promptText="Username or Email"
+                   prefHeight="45"
+                   maxWidth="Infinity"/>
 
-        <PasswordField promptText="Password"
-                       prefHeight="45"/>
+        <PasswordField fx:id="passwordField"
+                       promptText="Password"
+                       prefHeight="45"
+                       maxWidth="Infinity"
+                       onAction="#handleLogin"/>
+
+        <Label fx:id="errorLabel"
+               wrapText="true"
+               maxWidth="Infinity"
+               style="-fx-text-fill: #B42318;"/>
 
         <Button text="Login"
+                onAction="#handleLogin"
                 maxWidth="Infinity"
                 prefHeight="45"
-                style="-fx-background-color: #235B7A;
-                       -fx-text-fill: white;
-                       -fx-font-weight: bold;
-                       -fx-background-radius: 8;"/>
+                style="-fx-background-color: #235B7A; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
 
+        <Button text="Clear"
+                onAction="#handleClear"
+                maxWidth="Infinity"
+                prefHeight="38"/>
     </VBox>
-
 </StackPane>
