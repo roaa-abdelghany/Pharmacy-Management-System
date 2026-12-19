@@ -5,7 +5,6 @@ import com.pharmacy.enums.PurchaseStatus;
 import com.pharmacy.model.Purchase;
 import com.pharmacy.model.PurchaseItem;
 
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -18,7 +17,6 @@ import java.util.Optional;
 
 public class PurchaseRepository {
 
-    // Save a purchas and all its items in one transaction.
     public int savePurchase(Purchase purchase, List<PurchaseItem> items)
             throws SQLException {
 
@@ -30,12 +28,12 @@ public class PurchaseRepository {
 
         String purchaseSql =
                 "INSERT INTO purchases (total_amount, status, user_id) " +
-                "VALUES (?, ?, ?)";
+                        "VALUES (?, ?, ?)";
 
         String itemSql =
                 "INSERT INTO purchase_items " +
-                "(purchase_id, medicine_id, quantity, unit_cost, subtotal) " +
-                "VALUES (?, ?, ?, ?, ?)";
+                        "(purchase_id, medicine_id, quantity, unit_cost, subtotal) " +
+                        "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection()) {
 
@@ -94,7 +92,6 @@ public class PurchaseRepository {
         }
     }
 
-    // Return all purchases, newest first.
     public List<Purchase> findAll() throws SQLException {
 
         List<Purchase> purchases = new ArrayList<>();
@@ -114,7 +111,6 @@ public class PurchaseRepository {
         return purchases;
     }
 
-    // Find one purchase using its ID.
     public Optional<Purchase> findById(int purchaseId) throws SQLException {
 
         String sql =
@@ -136,7 +132,6 @@ public class PurchaseRepository {
         return Optional.empty();
     }
 
-    // Get all items belong to a purchase.
     public List<PurchaseItem> findItemsByPurchaseId(int purchaseId)
             throws SQLException {
 
@@ -191,8 +186,8 @@ public class PurchaseRepository {
 
         String sql =
                 "UPDATE purchases " +
-                "SET status = ?, received_date = ? " +
-                "WHERE purchase_id = ?";
+                        "SET status = ?, received_date = ? " +
+                        "WHERE purchase_id = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -211,7 +206,6 @@ public class PurchaseRepository {
         }
     }
 
-    // Convert a database row into a Purchase object.
     private Purchase mapPurchase(ResultSet result) throws SQLException {
 
         Purchase purchase = new Purchase();

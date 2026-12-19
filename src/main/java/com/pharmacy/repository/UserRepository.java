@@ -15,6 +15,18 @@ import java.util.Optional;
 
 public class UserRepository {
 
+
+    public int countUsers() {
+        String sql = "SELECT COUNT(*) FROM users";
+        try (Connection connection = DatabaseConnection.getConnection();
+             Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery(sql)) {
+            return result.next() ? result.getInt(1) : 0;
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not check whether users exist.", e);
+        }
+    }
+
     public Optional<User> findByLogin(String login) {
         String sql = """
                 SELECT user_id, name, username, email, password_hash, role_id, is_active
@@ -282,6 +294,18 @@ public class UserRepository {
             }
         } catch (SQLException e) {
             throw new IllegalStateException("Could not deactivate the user.", e);
+        }
+    }
+
+    public void activate(int userId) {
+        String sql = "UPDATE users SET is_active = 1 WHERE user_id = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+            if (statement.executeUpdate() == 0)
+                throw new IllegalArgumentException("The selected user no longer exists.");
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not activate the user.", e);
         }
     }
 

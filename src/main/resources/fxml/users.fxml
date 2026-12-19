@@ -60,7 +60,7 @@
             <HBox spacing="10">
                 <Button text="Save User" onAction="#handleSave"
                         style="-fx-background-color: #235B7A; -fx-text-fill: white;"/>
-                <Button text="Deactivate Selected" onAction="#handleDeactivate"/>
+                <Button fx:id="activationButton" text="Deactivate Selected" onAction="#handleDeactivate"/>
                 <Button text="Clear Form" onAction="#handleClear"/>
                 <Button text="Refresh" onAction="#handleRefresh"/>
             </HBox>

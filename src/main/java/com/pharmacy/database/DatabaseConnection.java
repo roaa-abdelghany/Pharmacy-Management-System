@@ -11,7 +11,8 @@ public final class DatabaseConnection {
     private static final Path DATABASE_PATH = Path.of("data", "pharmacy.db");
     private static final String JDBC_PREFIX = "jdbc:sqlite:";
 
-    private DatabaseConnection() { }
+    private DatabaseConnection() {
+    }
 
     public static Connection getConnection() throws SQLException {
         try {
@@ -27,5 +28,7 @@ public final class DatabaseConnection {
         return connection;
     }
 
-    public static Path getDatabasePath() { return DATABASE_PATH.toAbsolutePath(); }
+    public static Path getDatabasePath() {
+        return DATABASE_PATH.toAbsolutePath();
+    }
 }

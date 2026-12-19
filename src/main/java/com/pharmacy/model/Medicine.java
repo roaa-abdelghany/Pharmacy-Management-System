@@ -15,7 +15,8 @@ public class Medicine {
     private int categoryId;
     private boolean active;
 
-    public Medicine() {}
+    public Medicine() {
+    }
 
     public Medicine(int medicineId, String name, String barcode, String description, java.math.BigDecimal price, int quantity, java.time.LocalDate expiryDate, int minimumStockLevel, int categoryId, boolean active) {
         this.medicineId = medicineId;
@@ -30,33 +31,83 @@ public class Medicine {
         this.active = active;
     }
 
-    public int getMedicineId() { return medicineId; }
-    public void setMedicineId(int medicineId) { this.medicineId = medicineId; }
+    public int getMedicineId() {
+        return medicineId;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setMedicineId(int medicineId) {
+        this.medicineId = medicineId;
+    }
 
-    public String getBarcode() { return barcode; }
-    public void setBarcode(String barcode) { this.barcode = barcode; }
+    public String getName() {
+        return name;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public java.math.BigDecimal getPrice() { return price; }
-    public void setPrice(java.math.BigDecimal price) { this.price = price; }
+    public String getBarcode() {
+        return barcode;
+    }
 
-    public int getQuantity() { return quantity; }
-    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public void setBarcode(String barcode) {
+        this.barcode = barcode;
+    }
 
-    public java.time.LocalDate getExpiryDate() { return expiryDate; }
-    public void setExpiryDate(java.time.LocalDate expiryDate) { this.expiryDate = expiryDate; }
+    public String getDescription() {
+        return description;
+    }
 
-    public int getMinimumStockLevel() { return minimumStockLevel; }
-    public void setMinimumStockLevel(int minimumStockLevel) { this.minimumStockLevel = minimumStockLevel; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public int getCategoryId() { return categoryId; }
-    public void setCategoryId(int categoryId) { this.categoryId = categoryId; }
+    public java.math.BigDecimal getPrice() {
+        return price;
+    }
 
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+    public void setPrice(java.math.BigDecimal price) {
+        this.price = price;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public java.time.LocalDate getExpiryDate() {
+        return expiryDate;
+    }
+
+    public void setExpiryDate(java.time.LocalDate expiryDate) {
+        this.expiryDate = expiryDate;
+    }
+
+    public int getMinimumStockLevel() {
+        return minimumStockLevel;
+    }
+
+    public void setMinimumStockLevel(int minimumStockLevel) {
+        this.minimumStockLevel = minimumStockLevel;
+    }
+
+    public int getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(int categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 }

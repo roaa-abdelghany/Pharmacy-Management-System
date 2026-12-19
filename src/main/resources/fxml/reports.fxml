@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pharmacy.controller.ReportsController"
+            prefWidth="1100" prefHeight="720" stylesheets="@../css/dashboard.css">
+    <top>
+        <VBox spacing="5" styleClass="page-header">
+            <padding>
+                <Insets top="22" right="26" bottom="18" left="26"/>
+            </padding>
+            <Label text="Reports" styleClass="page-title"/>
+            <Label text="Generate sales, inventory and payment reports" styleClass="muted"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="14">
+            <padding>
+                <Insets top="20" right="24" bottom="24" left="24"/>
+            </padding>
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints minWidth="180"/>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints minWidth="180"/>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Report type" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="reportTypeCombo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Start date" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="startDatePicker" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="End date" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+                <DatePicker fx:id="endDatePicker" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="5"/>
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Generate Report" onAction="#handleGenerateReport" styleClass="primary-button"/>
+                <Button text="Export CSV" onAction="#handleExportCsv" styleClass="secondary-button"/>
+            </HBox>
+            <Label fx:id="summaryLabel" text="Select a report type and generate a report." styleClass="section-title"/>
+            <TableView fx:id="reportTable" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="messageLabel" wrapText="true" styleClass="muted"/>
+        </VBox>
+    </center>
+</BorderPane>

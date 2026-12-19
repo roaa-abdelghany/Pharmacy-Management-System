@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pharmacy.controller.DashboardController"
+            prefWidth="1100" prefHeight="720" stylesheets="@../css/dashboard.css">
+    <top>
+        <VBox spacing="5" styleClass="page-header">
+            <padding>
+                <Insets top="22" right="26" bottom="18" left="26"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT">
+                <VBox spacing="4">
+                    <Label text="Dashboard" styleClass="page-title"/>
+                    <Label text="Today's pharmacy activity and stock alerts" styleClass="muted"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#refreshDashboard" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="18" right="24" bottom="24" left="24"/>
+            </padding>
+            <GridPane hgap="12" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.34"/>
+                </columnConstraints>
+                <VBox styleClass="metric-card" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                    <Label text="Sales today" styleClass="muted"/>
+                    <Label fx:id="salesTodayLabel" text="0.00 EGP" styleClass="metric-value"/>
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <Label text="Successful payments today" styleClass="muted"/>
+                    <Label fx:id="paymentsTodayLabel" text="0.00 EGP" styleClass="metric-value"/>
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                    <Label text="Active medicines" styleClass="muted"/>
+                    <Label fx:id="medicineCountLabel" text="0" styleClass="metric-value"/>
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                    <Label text="Low stock" styleClass="muted"/>
+                    <Label fx:id="lowStockLabel" text="0" styleClass="metric-value warning-value"/>
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <Label text="Expired medicines" styleClass="muted"/>
+                    <Label fx:id="expiredLabel" text="0" styleClass="metric-value danger-value"/>
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.rowIndex="1" GridPane.columnIndex="2">
+                    <Label text="Near expiry (30 days)" styleClass="muted"/>
+                    <Label fx:id="nearExpiryLabel" text="0" styleClass="metric-value warning-value"/>
+                </VBox>
+            </GridPane>
+            <Label text="Stock &amp; expiry alerts" styleClass="section-title"/>
+            <TableView fx:id="alertsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="medicineIdColumn" text="ID" prefWidth="65"/>
+                    <TableColumn fx:id="medicineNameColumn" text="Medicine" prefWidth="220"/>
+                    <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="100"/>
+                    <TableColumn fx:id="minimumColumn" text="Minimum" prefWidth="100"/>
+                    <TableColumn fx:id="expiryColumn" text="Expiry date" prefWidth="140"/>
+                    <TableColumn fx:id="alertStatusColumn" text="Alert" prefWidth="140"/>
+                </columns>
+            </TableView>
+            <Label fx:id="messageLabel" styleClass="muted"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -30,8 +30,10 @@ public class SalesService {
         medicineRepository = new MedicineRepository();
         inventoryService = new InventoryService();
     }
+
     public List<Medicine> searchMedicines(String searchText)
             throws SQLException {
+        AccessControl.requireAuthenticated();
 
         if (searchText == null || searchText.trim().isEmpty()) {
             return medicineRepository.findAll();
@@ -39,6 +41,7 @@ public class SalesService {
 
         return medicineRepository.search(searchText.trim());
     }
+
     public BigDecimal calculateSubtotal(
             int quantity, BigDecimal unitPrice) {
 
@@ -56,6 +59,7 @@ public class SalesService {
 
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
+
     public BigDecimal calculateTotal(List<SaleItem> items) {
 
         BigDecimal total = BigDecimal.ZERO;
@@ -72,9 +76,11 @@ public class SalesService {
 
         return total;
     }
+
     public int createDraftSale(
             List<SaleItem> cartItems,
             int userId) throws SQLException {
+        AccessControl.require("PROCESS_SALES");
 
         if (cartItems == null || cartItems.isEmpty()) {
             throw new IllegalArgumentException(
@@ -107,8 +113,10 @@ public class SalesService {
             Medicine medicine = medicineResult.get();
 
             if (!medicine.isActive()) {
-                throw new IllegalArgumentException(
-                        medicine.getName() + " is not active.");
+                throw new IllegalArgumentException(medicine.getName() + " is not active.");
+            }
+            if (medicine.getExpiryDate() == null || medicine.getExpiryDate().isBefore(java.time.LocalDate.now())) {
+                throw new IllegalArgumentException("Expired medicine cannot be sold: " + medicine.getName());
             }
             int availableStock =
                     inventoryService.getAvailableStock(
@@ -169,8 +177,10 @@ public class SalesService {
             }
         }
     }
+
     public Receipt completeSaleAfterSuccessfulPayment(
             int saleId, int userId) throws SQLException {
+        AccessControl.require("PROCESS_PAYMENTS");
 
         try (Connection connection =
                      DatabaseConnection.getConnection()) {
@@ -186,8 +196,8 @@ public class SalesService {
                                 "Sale was not found."));
 
                 if (sale.getStatus() == SaleStatus.COMPLETED) {
-                    throw new IllegalArgumentException(
-                            "This sale is already completed.");
+                    return saleRepository.findReceiptBySaleId(saleId)
+                            .orElseThrow(() -> new IllegalStateException("Completed sale has no receipt."));
                 }
 
                 if (sale.getStatus() == SaleStatus.CANCELLED) {
@@ -247,7 +257,9 @@ public class SalesService {
             }
         }
     }
+
     public void cancelDraftSale(int saleId) throws SQLException {
+        AccessControl.require("PROCESS_SALES");
 
         try (Connection connection =
                      DatabaseConnection.getConnection()) {
@@ -282,11 +294,15 @@ public class SalesService {
             }
         }
     }
+
     public List<Sale> getSalesHistory() throws SQLException {
+        AccessControl.require("PROCESS_SALES");
         return saleRepository.findAll();
     }
+
     public Optional<Receipt> getReceiptForSale(
             int saleId) throws SQLException {
+        AccessControl.require("PROCESS_SALES");
 
         return saleRepository.findReceiptBySaleId(saleId);
     }

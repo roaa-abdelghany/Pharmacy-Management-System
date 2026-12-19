@@ -47,6 +47,9 @@
                 prefHeight="45"
                 style="-fx-background-color: #235B7A; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
 
+        <Button fx:id="createAdminButton" text="Create First Administrator"
+                onAction="#handleCreateFirstAdmin" maxWidth="Infinity" prefHeight="38"/>
+
         <Button text="Clear"
                 onAction="#handleClear"
                 maxWidth="Infinity"

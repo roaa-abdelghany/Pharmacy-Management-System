@@ -2,6 +2,7 @@ package com.pharmacy.model;
 
 import com.pharmacy.enums.PaymentMethod;
 import com.pharmacy.enums.PaymentStatus;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -14,7 +15,8 @@ public class Payment {
     private com.pharmacy.enums.PaymentStatus paymentStatus;
     private String transactionReference;
 
-    public Payment() {}
+    public Payment() {
+    }
 
     public Payment(int paymentId, int saleId, java.math.BigDecimal amount, java.time.LocalDateTime paymentDate, com.pharmacy.enums.PaymentMethod paymentMethod, com.pharmacy.enums.PaymentStatus paymentStatus, String transactionReference) {
         this.paymentId = paymentId;
@@ -26,24 +28,59 @@ public class Payment {
         this.transactionReference = transactionReference;
     }
 
-    public int getPaymentId() { return paymentId; }
-    public void setPaymentId(int paymentId) { this.paymentId = paymentId; }
+    public int getPaymentId() {
+        return paymentId;
+    }
 
-    public int getSaleId() { return saleId; }
-    public void setSaleId(int saleId) { this.saleId = saleId; }
+    public void setPaymentId(int paymentId) {
+        this.paymentId = paymentId;
+    }
 
-    public java.math.BigDecimal getAmount() { return amount; }
-    public void setAmount(java.math.BigDecimal amount) { this.amount = amount; }
+    public int getSaleId() {
+        return saleId;
+    }
 
-    public java.time.LocalDateTime getPaymentDate() { return paymentDate; }
-    public void setPaymentDate(java.time.LocalDateTime paymentDate) { this.paymentDate = paymentDate; }
+    public void setSaleId(int saleId) {
+        this.saleId = saleId;
+    }
 
-    public com.pharmacy.enums.PaymentMethod getPaymentMethod() { return paymentMethod; }
-    public void setPaymentMethod(com.pharmacy.enums.PaymentMethod paymentMethod) { this.paymentMethod = paymentMethod; }
+    public java.math.BigDecimal getAmount() {
+        return amount;
+    }
 
-    public com.pharmacy.enums.PaymentStatus getPaymentStatus() { return paymentStatus; }
-    public void setPaymentStatus(com.pharmacy.enums.PaymentStatus paymentStatus) { this.paymentStatus = paymentStatus; }
+    public void setAmount(java.math.BigDecimal amount) {
+        this.amount = amount;
+    }
 
-    public String getTransactionReference() { return transactionReference; }
-    public void setTransactionReference(String transactionReference) { this.transactionReference = transactionReference; }
+    public java.time.LocalDateTime getPaymentDate() {
+        return paymentDate;
+    }
+
+    public void setPaymentDate(java.time.LocalDateTime paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
+    public com.pharmacy.enums.PaymentMethod getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(com.pharmacy.enums.PaymentMethod paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public com.pharmacy.enums.PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(com.pharmacy.enums.PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    public String getTransactionReference() {
+        return transactionReference;
+    }
+
+    public void setTransactionReference(String transactionReference) {
+        this.transactionReference = transactionReference;
+    }
 }

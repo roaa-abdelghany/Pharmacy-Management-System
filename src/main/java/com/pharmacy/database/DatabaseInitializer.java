@@ -11,7 +11,9 @@ import java.sql.Statement;
 
 public final class DatabaseInitializer {
     private static final String SCHEMA_RESOURCE = "/database/schema.sql";
-    private DatabaseInitializer() { }
+
+    private DatabaseInitializer() {
+    }
 
     public static void initializeDatabase() throws SQLException, IOException {
         String sql;

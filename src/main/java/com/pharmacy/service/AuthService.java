@@ -38,6 +38,25 @@ public class AuthService {
         return user;
     }
 
+
+    public boolean hasUsers() {
+        return userRepository.countUsers() > 0;
+    }
+
+    public User createInitialAdmin(String name, String username, String email, String password) {
+        if (userRepository.countUsers() > 0) {
+            throw new IllegalStateException("An administrator or user account already exists. Ask an administrator to create accounts.");
+        }
+        validateUserDetails(name, username, email, 1);
+        if (!ValidationUtil.isNotBlank(password) || password.length() < 8) {
+            throw new IllegalArgumentException("Choose a password with at least 8 characters.");
+        }
+        User admin = new User(0, name.trim(), username.trim(), email.trim(),
+                PasswordUtil.hashPassword(password), 1, true);
+        userRepository.insert(admin);
+        return admin;
+    }
+
     public void logout() {
         SessionManager.logout();
     }
@@ -112,16 +131,12 @@ public class AuthService {
             passwordHash = PasswordUtil.hashPassword(newPassword);
         }
 
+        boolean active = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("The selected user was not found."))
+                .isActive();
         User user = new User(
-                userId,
-                name.trim(),
-                username.trim(),
-                email.trim(),
-                passwordHash,
-                roleId,
-                true
+                userId, name.trim(), username.trim(), email.trim(), passwordHash, roleId, active
         );
-
         userRepository.update(user);
     }
 
@@ -148,6 +163,11 @@ public class AuthService {
         }
 
         userRepository.deactivate(userId);
+    }
+
+    public void activateUser(int userId) {
+        requirePermission("MANAGE_USERS");
+        userRepository.activate(userId);
     }
 
     public boolean hasPermission(String permissionName) {

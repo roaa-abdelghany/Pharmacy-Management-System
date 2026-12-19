@@ -5,7 +5,8 @@ public class Permission {
     private String permissionName;
     private String description;
 
-    public Permission() {}
+    public Permission() {
+    }
 
     public Permission(int permissionId, String permissionName, String description) {
         this.permissionId = permissionId;
@@ -13,12 +14,27 @@ public class Permission {
         this.description = description;
     }
 
-    public int getPermissionId() { return permissionId; }
-    public void setPermissionId(int permissionId) { this.permissionId = permissionId; }
+    public int getPermissionId() {
+        return permissionId;
+    }
 
-    public String getPermissionName() { return permissionName; }
-    public void setPermissionName(String permissionName) { this.permissionName = permissionName; }
+    public void setPermissionId(int permissionId) {
+        this.permissionId = permissionId;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public String getPermissionName() {
+        return permissionName;
+    }
+
+    public void setPermissionName(String permissionName) {
+        this.permissionName = permissionName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 }

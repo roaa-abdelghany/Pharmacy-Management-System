@@ -1,0 +1,66 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f5f7fb;
+    -fx-font-size: 13px;
+}
+.page-header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+}
+.page-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172033;
+}
+.muted {
+    -fx-text-fill: #667085;
+}
+.metric-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 10px;
+    -fx-padding: 16px;
+    -fx-spacing: 8px;
+}
+.metric-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d4ed8;
+}
+.warning-value {
+    -fx-text-fill: #b45309;
+}
+.danger-value {
+    -fx-text-fill: #b91c1c;
+}
+.primary-button {
+    -fx-background-color: #2457c5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 9px 16px;
+}
+.primary-button:hover {
+    -fx-background-color: #1d46a0;
+}
+.secondary-button {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 14px;
+}
+.text-field, .combo-box, .date-picker {
+    -fx-background-radius: 6px;
+}
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8px;
+}

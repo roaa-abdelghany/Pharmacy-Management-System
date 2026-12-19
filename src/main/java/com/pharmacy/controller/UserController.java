@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -23,19 +24,34 @@ import java.util.Optional;
 
 public class UserController {
 
-    @FXML private TextField nameField;
-    @FXML private TextField usernameField;
-    @FXML private TextField emailField;
-    @FXML private PasswordField passwordField;
-    @FXML private ComboBox<String> roleComboBox;
-    @FXML private TableView<User> usersTable;
-    @FXML private TableColumn<User, Number> idColumn;
-    @FXML private TableColumn<User, String> nameColumn;
-    @FXML private TableColumn<User, String> usernameColumn;
-    @FXML private TableColumn<User, String> emailColumn;
-    @FXML private TableColumn<User, String> roleColumn;
-    @FXML private TableColumn<User, String> statusColumn;
-    @FXML private Label messageLabel;
+    @FXML
+    private TextField nameField;
+    @FXML
+    private TextField usernameField;
+    @FXML
+    private TextField emailField;
+    @FXML
+    private PasswordField passwordField;
+    @FXML
+    private ComboBox<String> roleComboBox;
+    @FXML
+    private TableView<User> usersTable;
+    @FXML
+    private TableColumn<User, Number> idColumn;
+    @FXML
+    private TableColumn<User, String> nameColumn;
+    @FXML
+    private TableColumn<User, String> usernameColumn;
+    @FXML
+    private TableColumn<User, String> emailColumn;
+    @FXML
+    private TableColumn<User, String> roleColumn;
+    @FXML
+    private TableColumn<User, String> statusColumn;
+    @FXML
+    private Label messageLabel;
+    @FXML
+    private Button activationButton;
 
     private final AuthService authService = new AuthService();
     private final ObservableList<User> users = FXCollections.observableArrayList();
@@ -119,13 +135,15 @@ public class UserController {
             return;
         }
 
+        boolean currentlyActive = selectedUser.isActive();
+        String action = currentlyActive ? "Deactivate" : "Activate";
         Alert confirmation = new Alert(
                 Alert.AlertType.CONFIRMATION,
-                "Deactivate " + selectedUser.getUsername() + "?",
+                action + " " + selectedUser.getUsername() + "?",
                 ButtonType.CANCEL,
                 ButtonType.OK
         );
-        confirmation.setHeaderText("Confirm account deactivation");
+        confirmation.setHeaderText("Confirm account " + (currentlyActive ? "deactivation" : "activation"));
 
         Optional<ButtonType> result = confirmation.showAndWait();
         if (result.isEmpty() || result.get() != ButtonType.OK) {
@@ -133,8 +151,13 @@ public class UserController {
         }
 
         try {
-            authService.deactivateUser(selectedUser.getUserId());
-            showMessage("User account deactivated.", false);
+            if (selectedUser.isActive()) {
+                authService.deactivateUser(selectedUser.getUserId());
+                showMessage("User account deactivated.", false);
+            } else {
+                authService.activateUser(selectedUser.getUserId());
+                showMessage("User account activated.", false);
+            }
             refreshUsers();
             clearForm();
         } catch (RuntimeException e) {
@@ -175,6 +198,8 @@ public class UserController {
         emailField.setText(user.getEmail());
         passwordField.clear();
         roleComboBox.setValue(roleNames.get(user.getRoleId()));
+        if (activationButton != null)
+            activationButton.setText(user.isActive() ? "Deactivate Selected" : "Activate Selected");
         messageLabel.setText("Leave the password empty to keep the current password.");
     }
 
