@@ -1,0 +1,81 @@
+@startuml
+title Purchase Management - Sequence Diagram
+
+actor User
+participant PurchaseController
+participant PurchaseService
+participant PurchaseRepository
+database Database
+participant InventoryService
+
+== Create Purchase ==
+
+User -> PurchaseController: Enter medicine details
+User -> PurchaseController: Click Save Purchase
+PurchaseController -> PurchaseService: createPurchase(items)
+
+activate PurchaseService
+PurchaseService -> PurchaseService: Validate purchase items
+PurchaseService -> PurchaseService: Calculate subtotals and total
+PurchaseService -> PurchaseRepository: savePurchase(purchase, items)
+
+activate PurchaseRepository
+PurchaseRepository -> Database: Insert purchase record
+Database --> PurchaseRepository: Return purchase ID
+PurchaseRepository -> Database: Insert purchase items
+Database --> PurchaseRepository: Confirm insertion
+PurchaseRepository --> PurchaseService: Return purchase ID
+
+deactivate PurchaseRepository
+PurchaseService --> PurchaseController: Return purchase ID
+deactivate PurchaseService
+PurchaseController --> User: Display success message
+
+== Receive Purchase ==
+
+User -> PurchaseController: Select pending purchase
+User -> PurchaseController: Click Receive
+
+PurchaseController -> PurchaseService: receivePurchase(purchaseId)
+
+activate PurchaseService
+PurchaseService -> PurchaseRepository: findById(purchaseId)
+PurchaseRepository -> Database: Retrieve purchase
+Database --> PurchaseRepository: Return purchase
+PurchaseRepository --> PurchaseService: Return purchase
+
+alt Purchase is already received or cancelled
+    PurchaseService --> PurchaseController: Return error
+    PurchaseController --> User: Display error message
+else Purchase is pending
+    PurchaseService -> PurchaseRepository: Update status to RECEIVED
+    PurchaseRepository -> Database: Update status and received_date
+    Database --> PurchaseRepository: Confirm update
+    PurchaseRepository --> PurchaseService: Update successful
+
+    note over PurchaseService,InventoryService
+      Planned integration:
+      Increase medicine stock using
+      Member 2's agreed inventory method.
+    end note
+
+    PurchaseService --> PurchaseController: Return success
+    PurchaseController --> User: Display received message
+end
+
+deactivate PurchaseService
+
+== Cancel Purchase ==
+
+User -> PurchaseController: Select pending purchase
+User -> PurchaseController: Click Cancel
+
+PurchaseController -> PurchaseService: cancelPurchase(purchaseId)
+PurchaseService -> PurchaseRepository: Update status to CANCELLED
+PurchaseRepository -> Database: Update purchase status
+Database --> PurchaseRepository: Confirm update
+PurchaseRepository --> PurchaseService: Update successful
+PurchaseService --> PurchaseController: Return success
+PurchaseController --> User: Display cancellation message
+
+@enduml
