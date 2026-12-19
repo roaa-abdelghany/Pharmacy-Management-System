@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pharmacy.controller.PaymentController"
+            prefWidth="760" prefHeight="520" stylesheets="@../css/dashboard.css">
+    <top>
+        <VBox spacing="5" styleClass="page-header">
+            <padding>
+                <Insets top="22" right="26" bottom="18" left="26"/>
+            </padding>
+            <Label text="Customer Payment" styleClass="page-title"/>
+            <Label text="Select a saved draft sale, then record its payment." styleClass="muted"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="16" maxWidth="560" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="24" right="28" bottom="28" left="28"/>
+            </padding>
+            <GridPane hgap="12" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Unpaid sale" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <HBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <ComboBox fx:id="pendingSaleCombo" promptText="Select a draft sale" maxWidth="Infinity"
+                              HBox.hgrow="ALWAYS"/>
+                    <Button text="Refresh" onAction="#refreshPendingSales"/>
+                </HBox>
+                <Label text="Sale ID" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="saleIdField" promptText="Or enter sale ID manually" GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+                <Label text="Payment method" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="methodCombo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Cash received (EGP)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="cashReceivedField" promptText="Enter amount received" GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Change:"/>
+                <Label fx:id="changeLabel" text="—" styleClass="metric-value"/>
+            </HBox>
+            <Button fx:id="processButton" text="Process Payment" onAction="#handleProcessPayment"
+                    styleClass="primary-button" maxWidth="Infinity"/>
+            <Label fx:id="statusLabel" text=" " wrapText="true"/>
+            <Label text="Note: Card and online transactions use the project's simulated gateway adapter. No real bank transaction is made."
+                   wrapText="true" styleClass="muted"/>
+        </VBox>
+    </center>
+</BorderPane>

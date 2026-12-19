@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pharmacy.controller.AppShellController" prefWidth="1200" prefHeight="780">
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #173F5F; -fx-padding: 14 20 14 20;">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <Label text="PHARMACY MANAGEMENT SYSTEM"
+                       style="-fx-text-fill: white; -fx-font-size: 19px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="signedInLabel" style="-fx-text-fill: #E2E8F0;"/>
+                <Button text="Logout" onAction="#handleLogout"
+                        style="-fx-background-color: #DCE8EF; -fx-text-fill: #173F5F;"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Dashboard" onAction="#showDashboard"/>
+                <Button fx:id="salesButton" text="Sales" onAction="#showSales"/>
+                <Button fx:id="medicinesButton" text="Medicines" onAction="#showMedicines"/>
+                <Button fx:id="inventoryButton" text="Inventory" onAction="#showInventory"/>
+                <Button fx:id="purchasesButton" text="Purchases" onAction="#showPurchases"/>
+                <Button fx:id="paymentsButton" text="Payments" onAction="#showPayments"/>
+                <Button fx:id="reportsButton" text="Reports" onAction="#showReports"/>
+                <Button fx:id="usersButton" text="Users" onAction="#showUsers"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button fx:id="backupButton" text="Backup Database" onAction="#handleBackup"/>
+                <Button fx:id="restoreButton" text="Restore Database" onAction="#handleRestore"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <BorderPane fx:id="contentPane"/>
+    </center>
+</BorderPane>

@@ -1,12 +1,18 @@
 package com.pharmacy.service;
 
 import com.pharmacy.enums.PurchaseStatus;
+import com.pharmacy.database.DatabaseConnection;
 import com.pharmacy.model.Purchase;
 import com.pharmacy.model.PurchaseItem;
 import com.pharmacy.repository.PurchaseRepository;
 import com.pharmacy.util.SessionManager;
 
 import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +25,8 @@ public class PurchaseService {
         this.purchaseRepository = new PurchaseRepository();
     }
 
-    // Create a new purchase & calculate its total amount.
     public int createPurchase(List<PurchaseItem> items) throws Exception {
+        AccessControl.require("MANAGE_PURCHASES");
 
         if (items == null || items.isEmpty()) {
             throw new IllegalArgumentException(
@@ -76,14 +82,14 @@ public class PurchaseService {
         return purchaseRepository.savePurchase(purchase, items);
     }
 
-    // get all purchases.
     public List<Purchase> getAllPurchases() throws Exception {
+        AccessControl.require("MANAGE_PURCHASES");
         return purchaseRepository.findAll();
     }
 
-    // get one purchase by ID.
     public Optional<Purchase> getPurchaseById(int purchaseId)
             throws Exception {
+        AccessControl.require("MANAGE_PURCHASES");
 
         if (purchaseId <= 0) {
             throw new IllegalArgumentException(
@@ -94,9 +100,9 @@ public class PurchaseService {
         return purchaseRepository.findById(purchaseId);
     }
 
-    // get the medicines included in a purchase.
     public List<PurchaseItem> getPurchaseItems(int purchaseId)
             throws Exception {
+        AccessControl.require("MANAGE_PURCHASES");
 
         if (purchaseId <= 0) {
             throw new IllegalArgumentException(
@@ -107,8 +113,8 @@ public class PurchaseService {
         return purchaseRepository.findItemsByPurchaseId(purchaseId);
     }
 
-    // cancel a purchase that hasn't been received.
     public void cancelPurchase(int purchaseId) throws Exception {
+        AccessControl.require("MANAGE_PURCHASES");
 
         Purchase purchase = purchaseRepository.findById(purchaseId)
                 .orElseThrow(() ->
@@ -134,37 +140,57 @@ public class PurchaseService {
         }
     }
 
-    // mark a pending purchase as received.
     public void receivePurchase(int purchaseId) throws Exception {
-
-        Purchase purchase = purchaseRepository.findById(purchaseId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Purchase not found.")
-                );
-
-        if (purchase.getStatus() == PurchaseStatus.RECEIVED) {
-            throw new IllegalStateException(
-                    "This purchase has already been received."
-            );
+        AccessControl.require("MANAGE_PURCHASES");
+        int userId = SessionManager.getCurrentUser()
+                .orElseThrow(() -> new IllegalStateException("Please log in first."))
+                .getUserId();
+        InventoryService inventory = new InventoryService();
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            connection.setAutoCommit(false);
+            try {
+                String currentStatus;
+                try (PreparedStatement statusQuery = connection.prepareStatement(
+                        "SELECT status FROM purchases WHERE purchase_id=?")) {
+                    statusQuery.setInt(1, purchaseId);
+                    try (ResultSet statusResult = statusQuery.executeQuery()) {
+                        if (!statusResult.next()) throw new IllegalArgumentException("Purchase not found.");
+                        currentStatus = statusResult.getString("status");
+                    }
+                }
+                if (!PurchaseStatus.PENDING.name().equals(currentStatus)) {
+                    throw new IllegalStateException("Only pending purchases can be received.");
+                }
+                List<PurchaseItem> items;
+                try (PreparedStatement ps = connection.prepareStatement(
+                        "SELECT medicine_id, quantity FROM purchase_items WHERE purchase_id=?")) {
+                    ps.setInt(1, purchaseId);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        items = new java.util.ArrayList<>();
+                        while (rs.next()) {
+                            PurchaseItem item = new PurchaseItem();
+                            item.setMedicineId(rs.getInt("medicine_id"));
+                            item.setQuantity(rs.getInt("quantity"));
+                            items.add(item);
+                        }
+                    }
+                }
+                if (items.isEmpty()) throw new IllegalStateException("This purchase has no items.");
+                for (PurchaseItem item : items) {
+                    inventory.increaseStockFromPurchase(connection, item.getMedicineId(), item.getQuantity(), userId);
+                }
+                try (PreparedStatement ps = connection.prepareStatement(
+                        "UPDATE purchases SET status='RECEIVED', received_date=? WHERE purchase_id=? AND status='PENDING'")) {
+                    ps.setString(1, LocalDateTime.now().toString());
+                    ps.setInt(2, purchaseId);
+                    if (ps.executeUpdate() != 1)
+                        throw new SQLException("Purchase status changed before it could be received.");
+                }
+                connection.commit();
+            } catch (Exception ex) {
+                connection.rollback();
+                throw ex;
+            }
         }
-
-        if (purchase.getStatus() == PurchaseStatus.CANCELLED) {
-            throw new IllegalStateException(
-                    "A cancelled purchase cannot be received."
-            );
-        }
-
-        boolean updated = purchaseRepository.updateStatus(
-                purchaseId,
-                PurchaseStatus.RECEIVED,
-                LocalDateTime.now()
-        );
-
-        if (!updated) {
-            throw new IllegalStateException(
-                    "Could not receive the purchase."
-            );
-        }
-
     }
 }

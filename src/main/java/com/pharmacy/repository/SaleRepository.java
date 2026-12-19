@@ -74,6 +74,7 @@ public class SaleRepository {
             statement.executeBatch();
         }
     }
+
     public List<Sale> findAll() throws SQLException {
 
         String sql = "SELECT sale_id, sale_date, total_amount, " + "status, user_id FROM sales ORDER BY sale_id DESC";
@@ -84,11 +85,13 @@ public class SaleRepository {
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet result = statement.executeQuery()) {
             while (result.next()) {
-                sales.add(mapSale(result));}
+                sales.add(mapSale(result));
+            }
         }
 
         return sales;
     }
+
     public Optional<Sale> findById(
             Connection connection, int saleId) throws SQLException {
         String sql = "SELECT sale_id, sale_date, total_amount, " + "status, user_id FROM sales WHERE sale_id = ?";
@@ -99,7 +102,8 @@ public class SaleRepository {
 
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
-                    return Optional.of(mapSale(result));}
+                    return Optional.of(mapSale(result));
+                }
             }
         }
         return Optional.empty();
@@ -128,7 +132,8 @@ public class SaleRepository {
                     items.add(item);
                 }
             }
-        } return items;
+        }
+        return items;
     }
 
     public void updateStatus(
@@ -144,7 +149,8 @@ public class SaleRepository {
             statement.setString(1, status.name());
             statement.setInt(2, saleId);
             if (statement.executeUpdate() != 1) {
-                throw new SQLException("Sale was not found.");}
+                throw new SQLException("Sale was not found.");
+            }
         }
     }
 

@@ -1,0 +1,14 @@
+@startuml
+[*] --> PENDING : payment initiated
+PENDING --> SUCCESSFUL : cash validated / gateway approved
+PENDING --> FAILED : insufficient cash / gateway declined or error
+PENDING --> PENDING : gateway reports pending
+SUCCESSFUL --> [*] : record payment and confirm sale
+FAILED --> [*] : record failure; sale remains unconfirmed
+note right of SUCCESSFUL
+Sale may be completed only after
+payment status is SUCCESSFUL.
+Stock deduction must be committed
+in the same transaction by SalesService.
+end note
+@enduml

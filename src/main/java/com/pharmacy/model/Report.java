@@ -1,6 +1,7 @@
 package com.pharmacy.model;
 
 import com.pharmacy.enums.ReportType;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -12,7 +13,8 @@ public class Report {
     private java.time.LocalDate endDate;
     private int userId;
 
-    public Report() {}
+    public Report() {
+    }
 
     public Report(int reportId, com.pharmacy.enums.ReportType reportType, java.time.LocalDateTime generatedDate, java.time.LocalDate startDate, java.time.LocalDate endDate, int userId) {
         this.reportId = reportId;
@@ -23,21 +25,51 @@ public class Report {
         this.userId = userId;
     }
 
-    public int getReportId() { return reportId; }
-    public void setReportId(int reportId) { this.reportId = reportId; }
+    public int getReportId() {
+        return reportId;
+    }
 
-    public com.pharmacy.enums.ReportType getReportType() { return reportType; }
-    public void setReportType(com.pharmacy.enums.ReportType reportType) { this.reportType = reportType; }
+    public void setReportId(int reportId) {
+        this.reportId = reportId;
+    }
 
-    public java.time.LocalDateTime getGeneratedDate() { return generatedDate; }
-    public void setGeneratedDate(java.time.LocalDateTime generatedDate) { this.generatedDate = generatedDate; }
+    public com.pharmacy.enums.ReportType getReportType() {
+        return reportType;
+    }
 
-    public java.time.LocalDate getStartDate() { return startDate; }
-    public void setStartDate(java.time.LocalDate startDate) { this.startDate = startDate; }
+    public void setReportType(com.pharmacy.enums.ReportType reportType) {
+        this.reportType = reportType;
+    }
 
-    public java.time.LocalDate getEndDate() { return endDate; }
-    public void setEndDate(java.time.LocalDate endDate) { this.endDate = endDate; }
+    public java.time.LocalDateTime getGeneratedDate() {
+        return generatedDate;
+    }
 
-    public int getUserId() { return userId; }
-    public void setUserId(int userId) { this.userId = userId; }
+    public void setGeneratedDate(java.time.LocalDateTime generatedDate) {
+        this.generatedDate = generatedDate;
+    }
+
+    public java.time.LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(java.time.LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public java.time.LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(java.time.LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
 }

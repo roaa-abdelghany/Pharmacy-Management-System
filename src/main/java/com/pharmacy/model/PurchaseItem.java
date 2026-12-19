@@ -10,7 +10,8 @@ public class PurchaseItem {
     private java.math.BigDecimal unitCost;
     private java.math.BigDecimal subtotal;
 
-    public PurchaseItem() {}
+    public PurchaseItem() {
+    }
 
     public PurchaseItem(int purchaseItemId, int purchaseId, int medicineId, int quantity, java.math.BigDecimal unitCost, java.math.BigDecimal subtotal) {
         this.purchaseItemId = purchaseItemId;
@@ -21,21 +22,51 @@ public class PurchaseItem {
         this.subtotal = subtotal;
     }
 
-    public int getPurchaseItemId() { return purchaseItemId; }
-    public void setPurchaseItemId(int purchaseItemId) { this.purchaseItemId = purchaseItemId; }
+    public int getPurchaseItemId() {
+        return purchaseItemId;
+    }
 
-    public int getPurchaseId() { return purchaseId; }
-    public void setPurchaseId(int purchaseId) { this.purchaseId = purchaseId; }
+    public void setPurchaseItemId(int purchaseItemId) {
+        this.purchaseItemId = purchaseItemId;
+    }
 
-    public int getMedicineId() { return medicineId; }
-    public void setMedicineId(int medicineId) { this.medicineId = medicineId; }
+    public int getPurchaseId() {
+        return purchaseId;
+    }
 
-    public int getQuantity() { return quantity; }
-    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public void setPurchaseId(int purchaseId) {
+        this.purchaseId = purchaseId;
+    }
 
-    public java.math.BigDecimal getUnitCost() { return unitCost; }
-    public void setUnitCost(java.math.BigDecimal unitCost) { this.unitCost = unitCost; }
+    public int getMedicineId() {
+        return medicineId;
+    }
 
-    public java.math.BigDecimal getSubtotal() { return subtotal; }
-    public void setSubtotal(java.math.BigDecimal subtotal) { this.subtotal = subtotal; }
+    public void setMedicineId(int medicineId) {
+        this.medicineId = medicineId;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public java.math.BigDecimal getUnitCost() {
+        return unitCost;
+    }
+
+    public void setUnitCost(java.math.BigDecimal unitCost) {
+        this.unitCost = unitCost;
+    }
+
+    public java.math.BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(java.math.BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
 }
