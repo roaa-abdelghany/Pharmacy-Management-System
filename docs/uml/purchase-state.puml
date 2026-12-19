@@ -1,0 +1,33 @@
+@startuml
+title Purchase Management - State Diagram
+
+[*] --> Pending : Create purchase
+
+state Pending
+state Received
+state Cancelled
+
+Pending --> Received : Receive purchase
+
+Pending --> Cancelled : Cancel purchase
+
+Received --> [*]
+Cancelled --> [*]
+
+note right of Received
+  Medicine stock should be
+  increased after receiving
+  through the inventory service.
+end note
+
+note right of Cancelled
+  Cancelled purchases
+  cannot be received.
+end note
+
+note bottom of Pending
+  A purchase can contain
+  multiple medicine items.
+end note
+
+@enduml
