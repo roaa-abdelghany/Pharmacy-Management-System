@@ -1,0 +1,55 @@
+@startuml
+ title Member 3 - Sale State Machine
+ hide empty description
+
+ [*] --> DRAFT : create sale
+
+ state DRAFT {
+   [*] --> BuildingCart
+   BuildingCart : Add / remove sale items
+   BuildingCart : Validate quantity and stock
+   BuildingCart --> BuildingCart : Cart edited / total recalculated
+ }
+
+ DRAFT --> PENDING_PAYMENT : Checkout / save sale
+ DRAFT --> CANCELLED : Cancel draft
+
+ state PENDING_PAYMENT {
+   [*] --> AwaitingResult
+   AwaitingResult : Payment request submitted
+   AwaitingResult --> AwaitingResult : Payment pending / retry allowed
+   AwaitingResult --> AwaitingResult : Payment failed / retry or cancel
+ }
+
+ PENDING_PAYMENT --> COMPLETED : Payment SUCCESSFUL
+ PENDING_PAYMENT --> CANCELLED : Cashier cancels unpaid sale
+
+ COMPLETED : Entry condition / successful payment verified
+ COMPLETED : Deduct inventory quantities atomically
+ COMPLETED : Generate one receipt
+ COMPLETED --> [*]
+
+ CANCELLED : No stock deduction
+ CANCELLED : No receipt generated
+ CANCELLED --> [*]
+
+ note right of PENDING_PAYMENT
+   A failed or pending payment does not
+   complete the sale. The sale remains
+   pending until payment succeeds or
+   the cashier cancels it.
+ end note
+
+ note right of COMPLETED
+   Terminal business state.
+   Stock deduction and receipt creation
+   happen only after successful payment.
+ end note
+
+ note bottom
+   States match SaleStatus:
+   DRAFT, PENDING_PAYMENT, COMPLETED, CANCELLED.
+   PaymentStatus is separate:
+   PENDING, SUCCESSFUL, FAILED.
+ end note
+@enduml

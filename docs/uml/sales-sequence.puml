@@ -1,0 +1,119 @@
+@startuml
+ title Member 3 - Sales Sequence Diagram
+ autonumber
+ actor Cashier
+ boundary SalesScreen as "SalesController / sales.fxml"
+ control SalesService
+ entity MedicineRepository
+ control InventoryService
+ entity SaleRepository
+ control PaymentService
+ participant "Payment Gateway" as Gateway
+ entity ReceiptRepository
+ database Database
+
+ == Search and build the sale ==
+ Cashier -> SalesScreen: Enter medicine name or barcode
+ SalesScreen -> SalesService: searchMedicines(searchText)
+ SalesService -> MedicineRepository: search(searchText)
+ MedicineRepository -> Database: SELECT active medicines
+ Database --> MedicineRepository: Matching medicines
+ MedicineRepository --> SalesService: Medicine list
+ SalesService --> SalesScreen: Medicine list with price and stock
+ SalesScreen --> Cashier: Display search results
+
+ loop For each medicine added to the cart
+   Cashier -> SalesScreen: Select medicine and enter quantity
+   SalesScreen -> SalesService: validateCartItem(medicineId, quantity)
+   SalesService -> MedicineRepository: findById(medicineId)
+   MedicineRepository -> Database: Read medicine and current price
+   Database --> MedicineRepository: Medicine details
+   MedicineRepository --> SalesService: Medicine
+   SalesService -> InventoryService: getAvailableStock(medicineId)
+   InventoryService -> Database: Read available quantity
+   Database --> InventoryService: Available quantity
+   InventoryService --> SalesService: Available quantity
+   alt Quantity is valid and stock is sufficient
+     SalesService --> SalesScreen: Accept item; calculate subtotal
+     SalesScreen --> Cashier: Update cart and running total
+   else Invalid quantity or insufficient stock
+     SalesService --> SalesScreen: Validation error
+     SalesScreen --> Cashier: Show error; do not add item
+   end
+ end
+
+ == Save draft and request payment ==
+ Cashier -> SalesScreen: Proceed to checkout
+ SalesScreen -> SalesService: createDraftSale(cartItems, userId)
+ SalesService -> SalesService: Revalidate items and calculate total
+ SalesService -> SaleRepository: begin transaction; insert sale as DRAFT
+ SaleRepository -> Database: INSERT sales
+ Database --> SaleRepository: saleId
+ SalesService -> SaleRepository: insert sale items
+ SaleRepository -> Database: INSERT sale_items
+ Database --> SaleRepository: Items saved
+ SalesService -> SaleRepository: update status to PENDING_PAYMENT
+ SaleRepository -> Database: UPDATE sales status
+ SalesService -> Database: COMMIT draft transaction
+ SalesService --> SalesScreen: saleId and total
+ SalesScreen --> Cashier: Display payment options and amount due
+
+ Cashier -> SalesScreen: Select payment method and submit payment
+ SalesScreen -> PaymentService: processPayment(saleId, amount, method)
+ alt Cash payment
+   PaymentService -> PaymentService: Validate cash received and calculate change
+ else Card or online payment
+   PaymentService -> Gateway: Send payment request
+   Gateway --> PaymentService: Return payment result
+ end
+ PaymentService -> Database: Save payment method, amount, date, reference and status
+ Database --> PaymentService: Payment saved
+ PaymentService --> SalesScreen: Payment status
+
+ == Finalize only after successful payment ==
+ alt Payment status is SUCCESSFUL
+   SalesScreen -> SalesService: completeSaleAfterSuccessfulPayment(saleId, userId)
+   SalesService -> Database: Begin finalization transaction
+   SalesService -> SaleRepository: Load sale and sale items
+   SaleRepository -> Database: SELECT sale and sale_items
+   Database --> SaleRepository: Sale and items
+   SaleRepository --> SalesService: Sale and items
+   loop For each sale item
+     SalesService -> InventoryService: decreaseStockForSale(connection, medicineId, quantity, userId)
+     InventoryService -> Database: Update stock and record adjustment
+     Database --> InventoryService: Stock update result
+     InventoryService --> SalesService: Success or error
+   end
+   SalesService -> SaleRepository: Update sale status to COMPLETED
+   SaleRepository -> Database: UPDATE sales
+   SalesService -> ReceiptRepository: Create receipt for sale
+   ReceiptRepository -> Database: INSERT receipt (unique sale_id)
+   Database --> ReceiptRepository: Receipt details
+   ReceiptRepository --> SalesService: Receipt
+   SalesService -> Database: COMMIT finalization transaction
+   SalesService --> SalesScreen: Completed sale and receipt
+   SalesScreen --> Cashier: Display receipt for customer / printing
+ else Payment status is FAILED
+   PaymentService --> SalesScreen: Failed payment
+   SalesScreen --> Cashier: Show failure; keep sale uncompleted
+ else Payment status is PENDING
+   PaymentService --> SalesScreen: Pending payment
+   SalesScreen --> Cashier: Show pending; do not update stock or issue receipt
+ end
+
+ == Sales history ==
+ Cashier -> SalesScreen: Open or refresh sales history
+ SalesScreen -> SalesService: getSalesHistory()
+ SalesService -> SaleRepository: getAllSales()
+ SaleRepository -> Database: SELECT sales ORDER BY sale_date
+ Database --> SaleRepository: Sales records
+ SaleRepository --> SalesService: Sales list
+ SalesService --> SalesScreen: Sales list
+ SalesScreen --> Cashier: Display previous sales
+
+ note over SalesService,Database
+ Sale finalization must be atomic: stock changes, COMPLETED status,
+ and receipt creation commit together. On any error, roll back.
+ A failed or pending payment must never reduce stock or create a receipt.
+ end note
+@enduml
