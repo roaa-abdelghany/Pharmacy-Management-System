@@ -1,0 +1,75 @@
+
+@startuml
+title Pharmacy Management System - Login Sequence Diagram
+
+actor User
+participant "Login Screen\n(login.fxml)" as LoginUI
+participant "LoginController" as Controller
+participant "AuthService" as Auth
+participant "UserRepository" as Repo
+database "SQLite Database" as DB
+participant "PasswordUtil" as Password
+participant "SessionManager" as Session
+participant "Dashboard" as Dashboard
+
+User -> LoginUI: Enter username/email and password
+User -> LoginUI: Click Login
+
+LoginUI -> Controller: Submit login credentials
+activate Controller
+
+Controller -> Auth: login(usernameOrEmail, password)
+activate Auth
+
+Auth -> Repo: findByLogin(usernameOrEmail)
+activate Repo
+
+Repo -> DB: Search user by username or email
+activate DB
+DB --> Repo: Return user record (if found)
+deactivate DB
+
+Repo --> Auth: Return Optional<User>
+deactivate Repo
+
+alt User does not exist
+    Auth --> Controller: Login failure
+    Controller --> LoginUI: Display error message
+
+else User exists but is inactive
+    Auth --> Controller: Reject inactive account
+    Controller --> LoginUI: Display error message
+
+else User is active
+    Auth -> Password: verifyPassword(password, passwordHash)
+    activate Password
+    Password --> Auth: Return verification result
+    deactivate Password
+
+    alt Password is incorrect
+        Auth --> Controller: Login failure
+        Controller --> LoginUI: Display error message
+
+    else Password is correct
+        Auth -> Session: login(user)
+        activate Session
+        Session --> Auth: Session created
+        deactivate Session
+
+        Auth --> Controller: Return authenticated user
+        deactivate Auth
+
+        Controller -> Dashboard: Load /fxml/dashboard.fxml
+
+        alt Dashboard loaded successfully
+            Dashboard --> Controller: Dashboard ready
+            Controller --> LoginUI: Open Dashboard
+        else Dashboard loading fails
+            Controller --> LoginUI: Display dashboard loading error
+        end
+    end
+end
+
+deactivate Controller
+
+@enduml
